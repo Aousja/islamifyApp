@@ -1,0 +1,54 @@
+{
+  "project_info": {
+    "project_number": "945944095022",
+    "project_id": "islamify-9096a",
+    "storage_bucket": "islamify-9096a.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:945944095022:android:747f0c334d2690c42672bf",
+        "android_client_info": {
+          "package_name": "com.example.islamify"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "945944095022-s5v890hje3ua7kkidn8b406aqlpsn99h.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.example.islamify",
+            "certificate_hash": "8004d6014a8b4b2228f9ccf175ef31238e9b724c"
+          }
+        },
+        {
+          "client_id": "945944095022-94kfa8a3mi7fop9thssccla571vgmu34.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC9dZdHHTkqpR1SqDbZ_jy7YNo17qiiswU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "945944095022-94kfa8a3mi7fop9thssccla571vgmu34.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "945944095022-adt6vd9lpc2jk10bkjld9vite42jh37h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.example.islamify"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
