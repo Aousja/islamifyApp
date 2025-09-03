@@ -1,16 +1,47 @@
-# islamify
 
-A new Flutter project.
 
-## Getting Started
+# Islamify
 
-This project is a starting point for a Flutter application.
+Islamify is a Flutter-based audio streaming application designed for the Muslim community. The app provides a categorized experience for listening to **Naats, Hamd, Nohay, and Qawwali**, offering users a seamless and visually distinct environment for each category.
 
-A few resources to get you started if this is your first Flutter project:
+## Features
 
-- [Lab: Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Cookbook: Useful Flutter samples](https://docs.flutter.dev/cookbook)
+* **Category-Based Design**
 
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+  * Naat: Green theme
+  * Hamd: Golden theme
+  * Nohay: Red & Black theme
+  * Qawwali: Blue theme
+
+* **User Authentication (Firebase)**
+
+  * Email & Password sign-up/login
+  * Google Sign-In
+  * Guest Mode (Anonymous authentication)
+
+* **Favorites Management**
+
+  * Users can save favorite audios globally
+  * Favorites are tied to the registered Firebase account
+
+* **Audio Streaming**
+
+  * 130 audios in total (30 per category)
+  * Hosted on **Cloudinary Cloud Storage**
+  * Integrated **full-screen player** and **mini player**
+
+* **Search Functionality**
+
+  * Search within each designated category
+
+## Tech Stack
+
+* **Frontend**: Flutter (Dart)
+* **Authentication**: Firebase Authentication
+* **Database**: Firebase Realtime Database
+* **Storage**: Cloudinary (for audio hosting)
+
+## Project Goals
+
+
+Would you like me to also add **screenshots section placeholders** in the README (so when you take app screenshots, you can just drop them in)?
