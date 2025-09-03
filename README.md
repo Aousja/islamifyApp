@@ -43,5 +43,4 @@ Islamify is a Flutter-based audio streaming application designed for the Muslim 
 
 ## Project Goals
 
-
-Would you like me to also add **screenshots section placeholders** in the README (so when you take app screenshots, you can just drop them in)?
+Islamify aims to provide a centralized, user-friendly platform for accessing Islamic audio content, ensuring a smooth listening experience with personalized features such as user accounts and favorites.
