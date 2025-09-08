@@ -125,7 +125,7 @@ class _SplashScreenState extends State<SplashScreen>
 
                 /// Bottom Credits
                 const Positioned(
-                  bottom: 10,
+                  bottom: 40,
                   left: 0,
                   right: 0,
                   child: _Credits(),

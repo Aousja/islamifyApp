@@ -8,9 +8,16 @@ class CloudinaryService {
   /// Replace with your actual uploaded Cloudinary audio links.
 
   final List<AudioItem> _naats = [
+    
+    AudioItem(
+      title: "Qasida Burda Shareef",
+      artist: "Sami Yusuf",
+      url: "https://res.cloudinary.com/di44pq4q0/video/upload/v1757354348/qasida-burda-shareef_dwnops.mp3",
+      type: AudioType.Naat,
+    ),
     AudioItem(
       title: "Faslon Ko Takalluf",
-      artist: "Muhammad Saqlain Rasheed ",
+      artist: "Muhammad Saqlain Rasheed",
       url: "https://res.cloudinary.com/di44pq4q0/video/upload/v1756220607/faslon-ko-takkaluf_twdvon.mp3",
       type: AudioType.Naat,
     ),
