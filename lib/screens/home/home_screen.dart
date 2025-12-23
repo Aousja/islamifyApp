@@ -5,13 +5,8 @@ import 'hamd_screen.dart';
 import 'nohay_screen.dart';
 import 'qawwali_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import '../auth/login_screen.dart'; // Adjust path if needed
+import '../auth/login_screen.dart';
 import '../../core/audio_player_manager.dart';
-
-
-
-
-
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -26,12 +21,8 @@ class _HomeScreenState extends State<HomeScreen>
   final FocusNode _searchFocus = FocusNode();
   bool _showCursor = false;
 
-  
-  // ✅ Search-related state
   String _searchQuery = "";
   final TextEditingController _searchController = TextEditingController();
-  
-
 
   ThemeData _themeFor(int i) => [
         AppThemes.naatTheme,
@@ -52,158 +43,147 @@ class _HomeScreenState extends State<HomeScreen>
     });
 
     _tabController.addListener(() => setState(() {}));
-
-    
   }
-  
 
   @override
   void dispose() {
     _tabController.dispose();
     _searchFocus.dispose();
-    _searchController.dispose(); // ✅ Dispose controller
+    _searchController.dispose();
     super.dispose();
   }
 
-  
-@override
-Widget build(BuildContext context) {
-  final theme = _themeFor(_tabController.index);
-  final cs = theme.colorScheme;
+  @override
+  Widget build(BuildContext context) {
+    final theme = _themeFor(_tabController.index);
+    final cs = theme.colorScheme;
 
-  // ✅ Fix background white issue by overriding scaffold/appbar colors
-  final themed = theme.copyWith(
-    scaffoldBackgroundColor: cs.surface,
-    appBarTheme: theme.appBarTheme.copyWith(
-      backgroundColor: cs.surface,
-      elevation: 0,
-    ),
-  );
+    // Get Islamic date using accurate conversion
+    final now = DateTime.now();
+    final hijriDate = _gregorianToHijri(now);
+    final islamicDay = hijriDate['day']!;
+    final islamicMonth = hijriDate['monthName']!;
+    final islamicYear = hijriDate['year']!;
+
+    final themed = theme.copyWith(
+      scaffoldBackgroundColor: cs.surface,
+      appBarTheme: theme.appBarTheme.copyWith(
+        backgroundColor: cs.surface,
+        elevation: 0,
+      ),
+    );
+
     return Theme(
-     data: themed, // 👈 use themed instead of theme
-    child: GestureDetector(
-      onTap: () => FocusScope.of(context).unfocus(),
-      child: Scaffold(
-        backgroundColor: cs.surface, // this now matches your theme
-        appBar: AppBar(
-          toolbarHeight: 160,
-          automaticallyImplyLeading: false,
-          title: Padding(
-            padding: const EdgeInsets.only(top: 16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
+      data: themed,
+      child: GestureDetector(
+        onTap: () => FocusScope.of(context).unfocus(),
+        child: Scaffold(
+          backgroundColor: cs.surface,
+          appBar: AppBar(
+            toolbarHeight: 160,
+            automaticallyImplyLeading: false,
+            title: Padding(
+              padding: const EdgeInsets.only(top: 16.0),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  // Single Row for Profile + Search
                   Row(
                     children: [
-                      // Profile icon
-               GestureDetector(
-  onTap: () {
-    final cs = _themeFor(_tabController.index).colorScheme; // current tab theme
-    showProfileSidebar(context, cs); // pass theme
-    FocusScope.of(context).unfocus(); // 🔹 dismiss keyboard
-  },
-  child: CircleAvatar(
-    radius: 20,
-    backgroundColor: cs.primary,
-    child: Icon(Icons.person_rounded, color: cs.onPrimary, size: 28),
-  ),
-),
-
-
-
-
-
-                      const SizedBox(width: 12),
-
-                    
-                       // ✅ Search bar
-                Expanded(
-  child: Container(
-    height: 40,
-    padding: const EdgeInsets.symmetric(horizontal: 10),
-    decoration: BoxDecoration(
-      color: cs.secondary.withOpacity(0.15),
-      borderRadius: BorderRadius.circular(30),
-      border: Border.all(
-        color: cs.secondary.withOpacity(0.3),
-        width: 1,
-      ),
-    ),
-    child: Row(
-      children: [
-        Icon(
-          Icons.search,
-          color: cs.onSurface.withOpacity(0.7),
-        ),
-        const SizedBox(width: 8),
-        Expanded(
-          child: Focus(
-            canRequestFocus: true,
-            child: TextField(
-              controller: _searchController,
-              focusNode: _searchFocus,
-              autofocus: false,
-              showCursor: _showCursor,
-              cursorColor: cs.onSurface,
-              textAlignVertical: TextAlignVertical.center,
-              decoration: InputDecoration(
-                hintText: "Search",
-                hintStyle: TextStyle(
-                  fontFamily: "Poppins",
-                  color: cs.onSurface.withOpacity(0.6),
-                  fontSize: 14,
-                ),
-                border: InputBorder.none,
-                isDense: true,
-                contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                suffixIcon: (_showCursor) // ✅ show X if tapped, even empty
-                    ? IconButton(
-                        icon: Icon(Icons.close,
-                            color: cs.onSurface, size: 20),
-                        splashRadius: 20,
-                        onPressed: () {
-                          _searchController.clear();
-                          setState(() {
-                            _searchQuery = "";
-                            _showCursor = false;
-                          });
-                          _searchFocus.unfocus();
+                      GestureDetector(
+                        onTap: () {
+                          final cs = _themeFor(_tabController.index).colorScheme;
+                          showProfileSidebar(context, cs);
+                          FocusScope.of(context).unfocus();
                         },
+                        child: CircleAvatar(
+                          radius: 20,
+                          backgroundColor: cs.primary,
+                          child: Icon(Icons.person_rounded,
+                              color: cs.onPrimary, size: 28),
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Expanded(
+                        child: Container(
+                          height: 40,
+                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                          decoration: BoxDecoration(
+                            color: cs.secondary.withOpacity(0.15),
+                            borderRadius: BorderRadius.circular(30),
+                            border: Border.all(
+                              color: cs.secondary.withOpacity(0.3),
+                              width: 1,
+                            ),
+                          ),
+                          child: Row(
+                            children: [
+                              Icon(
+                                Icons.search,
+                                color: cs.onSurface.withOpacity(0.7),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: Focus(
+                                  canRequestFocus: true,
+                                  child: TextField(
+                                    controller: _searchController,
+                                    focusNode: _searchFocus,
+                                    autofocus: false,
+                                    showCursor: _showCursor,
+                                    cursorColor: cs.onSurface,
+                                    textAlignVertical: TextAlignVertical.center,
+                                    decoration: InputDecoration(
+                                      hintText: "Search",
+                                      hintStyle: TextStyle(
+                                        fontFamily: "Poppins",
+                                        color: cs.onSurface.withOpacity(0.6),
+                                        fontSize: 14,
+                                      ),
+                                      border: InputBorder.none,
+                                      isDense: true,
+                                      contentPadding:
+                                          const EdgeInsets.symmetric(vertical: 8),
+                                      suffixIcon: (_showCursor)
+                                          ? IconButton(
+                                              icon: Icon(Icons.close,
+                                                  color: cs.onSurface, size: 20),
+                                              splashRadius: 20,
+                                              onPressed: () {
+                                                _searchController.clear();
+                                                setState(() {
+                                                  _searchQuery = "";
+                                                  _showCursor = false;
+                                                });
+                                                _searchFocus.unfocus();
+                                              },
+                                            )
+                                          : null,
+                                    ),
+                                    style: TextStyle(
+                                      color: cs.onSurface,
+                                      fontFamily: "Poppins",
+                                      fontSize: 14,
+                                    ),
+                                    onTap: () {
+                                      setState(() {
+                                        _showCursor = true;
+                                      });
+                                    },
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _searchQuery = value;
+                                      });
+                                    },
+                                  ),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
                       )
-                    : null,
-              ),
-              style: TextStyle(
-                color: cs.onSurface,
-                fontFamily: "Poppins",
-                fontSize: 14,
-              ),
-              onTap: () {
-                setState(() {
-                  _showCursor = true; // ✅ activates X immediately
-                });
-              },
-              onChanged: (value) {
-                setState(() {
-                  _searchQuery = value;
-                });
-              },
-            ),
-          ),
-        ),
-      ],
-    ),
-  ),
-)
-
-
-
                     ],
                   ),
-
                   const SizedBox(height: 15),
-
-                  // Logo Block
                   Container(
                     margin: const EdgeInsets.only(left: 1, right: 1),
                     height: 80,
@@ -220,7 +200,7 @@ Widget build(BuildContext context) {
                           height: 80,
                           fit: BoxFit.contain,
                         ),
-                        const SizedBox(width: 25),
+                        const SizedBox(width: 12),
                         Expanded(
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.center,
@@ -238,7 +218,7 @@ Widget build(BuildContext context) {
                                 ),
                               ),
                               Text(
-                                "App by Syed Aousja Haidar", //\nWebsite by Zaka Ullah Satti",
+                                "App by Syed Aousja Haidar",
                                 style: TextStyle(
                                   fontFamily: "Poppins",
                                   fontSize: 10,
@@ -249,6 +229,39 @@ Widget build(BuildContext context) {
                               ),
                             ],
                           ),
+                        ),
+                        Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(
+                              "$islamicDay",
+                              style: const TextStyle(
+                                fontFamily: "Poppins",
+                                fontSize: 28,
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Text(
+                              islamicMonth,
+                              style: const TextStyle(
+                                fontFamily: "Poppins",
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: Colors.white,
+                              ),
+                            ),
+                            Text(
+                              "$islamicYear AH",
+                              style: const TextStyle(
+                                fontFamily: "Poppins",
+                                fontSize: 10,
+                                fontWeight: FontWeight.w500,
+                                color: Colors.white70,
+                              ),
+                            ),
+                          ],
                         ),
                       ],
                     ),
@@ -285,7 +298,7 @@ Widget build(BuildContext context) {
           body: TabBarView(
             controller: _tabController,
             physics: const BouncingScrollPhysics(),
-            children:  [
+            children: [
               NaatScreen(searchQuery: _searchQuery),
               HamdScreen(searchQuery: _searchQuery),
               NohayScreen(searchQuery: _searchQuery),
@@ -320,9 +333,41 @@ Widget build(BuildContext context) {
       ),
     );
   }
+
+  // Accurate Gregorian to Hijri conversion
+  Map<String, dynamic> _gregorianToHijri(DateTime date) {
+    // Julian Day calculation
+    int a = (14 - date.month) ~/ 12;
+    int y = date.year + 4800 - a;
+    int m = date.month + 12 * a - 3;
+    int jd = date.day + (153 * m + 2) ~/ 5 + 365 * y + y ~/ 4 - y ~/ 100 + y ~/ 400 - 32045;
+
+    // Convert Julian Day to Hijri
+    int l = jd - 1948440 + 10632;
+    int n = (l - 1) ~/ 10631;
+    l = l - 10631 * n + 354;
+    int j = ((10985 - l) ~/ 5316) * ((50 * l) ~/ 17719) + (l ~/ 5670) * ((43 * l) ~/ 15238);
+    l = l - ((30 - j) ~/ 15) * ((17719 * j) ~/ 50) - (j ~/ 16) * ((15238 * j) ~/ 43) + 29;
+    
+    int hMonth = (24 * l) ~/ 709;
+    int hDay = l - (709 * hMonth) ~/ 24;
+    int hYear = 30 * n + j - 30;
+
+    const monthNames = [
+      'Muharram', 'Safar', 'Rabi al-Awwal', 'Rabi al-Thani',
+      'Jumada al-Awwal', 'Jumada al-Thani', 'Rajab', 'Shaban',
+      'Ramadan', 'Shawwal', 'Dhul-Qadah', 'Dhul-Hijjah'
+    ];
+
+    return {
+      'day': hDay,
+      'month': hMonth,
+      'monthName': monthNames[hMonth - 1],
+      'year': hYear,
+    };
+  }
 }
 
-/// Custom Rounded Underline Indicator
 class RoundedUnderlineTabIndicator extends Decoration {
   final Color color;
   final double radius;
@@ -372,19 +417,16 @@ class _RoundedUnderlinePainter extends BoxPainter {
   }
 }
 
-
-
-
 void showProfileSidebar(BuildContext context, ColorScheme cs) {
   final user = FirebaseAuth.instance.currentUser;
   String username;
-if (user == null) {
-  username = "Guest";
-} else if (user.isAnonymous) {
-  username = "Guest";
-} else {
-  username = user.displayName ?? user.email ?? "User";
-}
+  if (user == null) {
+    username = "Guest";
+  } else if (user.isAnonymous) {
+    username = "Guest";
+  } else {
+    username = user.displayName ?? user.email ?? "User";
+  }
 
   showGeneralDialog(
     context: context,
@@ -408,7 +450,7 @@ if (user == null) {
             width: MediaQuery.of(context).size.width * 0.8,
             height: MediaQuery.of(context).size.height,
             decoration: BoxDecoration(
-              color: cs.primary, // match current theme
+              color: cs.primary,
               borderRadius: const BorderRadius.only(
                 topRight: Radius.circular(25),
                 bottomRight: Radius.circular(25),
@@ -418,21 +460,18 @@ if (user == null) {
             child: DefaultTextStyle(
               style: TextStyle(
                 color: cs.onPrimary,
-                decoration: TextDecoration.none, // removes yellow underline
+                decoration: TextDecoration.none,
                 fontFamily: "Poppins",
               ),
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.center,
                 children: [
-                  // Profile icon
                   CircleAvatar(
                     radius: 40,
                     backgroundColor: cs.secondary.withOpacity(0.3),
                     child: Icon(Icons.person, color: cs.onPrimary, size: 45),
                   ),
                   const SizedBox(height: 12),
-
-                  // Username
                   Text(
                     username,
                     style: TextStyle(
@@ -441,96 +480,44 @@ if (user == null) {
                       color: cs.onPrimary,
                     ),
                   ),
-
                   const SizedBox(height: 30),
-
-                // Logout row
-GestureDetector(
-  onTap: () async {
-    try {
-
-       // Stop audio playback before logout
-    await AudioPlayerManager().stop();
-
-      // Sign out user
-      await FirebaseAuth.instance.signOut();
-
-      // Close drawer if open
-      Navigator.of(context).pop();
-
-      // Navigate to login and clear stack
-      Navigator.of(context).pushAndRemoveUntil(
-        MaterialPageRoute(builder: (_) => const LoginScreen()),
-        (route) => false,
-      );
-    } catch (e) {
-      debugPrint("Logout error: $e");
-    }
-  },
-  child: Row(
-    mainAxisSize: MainAxisSize.min,
-    children: [
-      Icon(Icons.logout, color: cs.onPrimary),
-      const SizedBox(width: 10),
-      Text(
-        "Logout",
-        style: TextStyle(
-          fontSize: 16,
-          fontWeight: FontWeight.bold,
-          color: cs.onPrimary,
-        ),
-      ),
-    ],
-  ),
-),
-
-
-                  const SizedBox(height: 20),
-                  Divider(color: cs.onPrimary.withOpacity(0.5), thickness: 1),
-                  const SizedBox(height: 20),
-
-                  // Website section
-                  /* Column(
-                    crossAxisAlignment: CrossAxisAlignment.center,
-                    children: [
-                      Text(
-                        "Check out Islamify website by \nZaka Ullah Satti",
-                        textAlign: TextAlign.center,
-                        style: TextStyle(
-                          fontSize: 14,
-                          color: cs.onPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 10),
-                      ElevatedButton(
-                        onPressed: () {
-                          // TODO: Add website link
-                        },
-                        style: ElevatedButton.styleFrom(
-                          backgroundColor: cs.secondary,
-                          padding: const EdgeInsets.symmetric(
-                              horizontal: 28, vertical: 10),
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(10),
-                          ),
-                        ),
-                        child: Text(
-                          "VISIT NOW",
+                  GestureDetector(
+                    onTap: () async {
+                      try {
+                        await AudioPlayerManager().stop();
+                        await FirebaseAuth.instance.signOut();
+                        Navigator.of(context).pop();
+                        Navigator.of(context).pushAndRemoveUntil(
+                          MaterialPageRoute(
+                              builder: (_) => const LoginScreen()),
+                          (route) => false,
+                        );
+                      } catch (e) {
+                        debugPrint("Logout error: $e");
+                      }
+                    },
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Icon(Icons.logout, color: cs.onPrimary),
+                        const SizedBox(width: 10),
+                        Text(
+                          "Logout",
                           style: TextStyle(
+                            fontSize: 16,
                             fontWeight: FontWeight.bold,
-                            fontSize: 14,
                             color: cs.onPrimary,
                           ),
                         ),
-                      ),
-                    ],
-                  ),*/
-
+                      ],
+                    ),
+                  ),
+                  const SizedBox(height: 20),
+                  Divider(color: cs.onPrimary.withOpacity(0.5), thickness: 1),
+                  const SizedBox(height: 20),
                   const Spacer(),
-
-                  // Bottom credits
                   Text(
-                    "App by Syed Aousja Haidar", // \nWebsite by Zaka Ullah Satti",
+                    "App by Syed Aousja Haidar",
                     textAlign: TextAlign.center,
                     style: TextStyle(
                       fontSize: 12,
@@ -547,9 +534,8 @@ GestureDetector(
     },
     transitionBuilder: (_, anim, __, child) {
       return SlideTransition(
-        position:
-            Tween<Offset>(begin: const Offset(-1, 0), end: Offset.zero)
-                .animate(anim),
+        position: Tween<Offset>(begin: const Offset(-1, 0), end: Offset.zero)
+            .animate(anim),
         child: child,
       );
     },
